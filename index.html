@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Quest | Make a ten</title>
+<style>
+:root{color-scheme:light;--ink:#20233c;--muted:#515473;--purple:#5640b7;--lavender:#eee9fd;--mint:#c9f5db;--line:#ded9ef;--paper:#fff;--gold:#ffd66e}
+*{box-sizing:border-box}body{margin:0;background:#f7f5ff;color:var(--ink);font:17px/1.45 ui-rounded,"Avenir Next",system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:.65rem 1rem;font-weight:750;background:var(--lavender);min-height:44px}button:hover{filter:brightness(.96)}button:disabled{cursor:default;opacity:.58}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8b62ef;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1060px;margin:auto;padding:0 22px}.mast{background:#29204d;color:white;border-bottom:5px solid #9b83ef}.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:16px}.brand{display:flex;align-items:center;gap:.7rem;font-weight:850;font-size:1.25rem;letter-spacing:-.03em}.icon{background:var(--gold);color:#342354;border-radius:12px;padding:.22rem .52rem;font-size:1.35rem}.score{background:#443568;border-radius:30px;padding:.42rem .8rem;font-weight:750;white-space:nowrap}.score span{color:var(--gold)}main.wrap{padding-block:30px 44px}.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:21px}h1,h2,p{margin:0}h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.04;letter-spacing:-.065em;margin-bottom:8px}h2{font-size:1.34rem;letter-spacing:-.03em}.muted{color:var(--muted)}.modes,.controls,.actions{display:flex;flex-wrap:wrap;gap:8px}.modes{padding:5px;background:#e9e3fa;border-radius:16px}.modes button{background:transparent}.modes [aria-pressed=true],.primary{background:var(--purple);color:white}.controls{align-items:center;margin-bottom:18px}.controls label{font-weight:750}.controls select,.controls input{background:white;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:.3rem .55rem}.controls input{width:68px;text-align:center}.error{color:#a22144;font-weight:700;margin:-8px 0 16px}.board{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}.card{background:var(--paper);border:2px solid var(--line);border-radius:23px;padding:clamp(14px,3vw,25px);box-shadow:0 5px 0 #e7e1f5}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.pill{display:inline-block;padding:.27rem .6rem;border-radius:20px;background:var(--mint);font-weight:800;font-size:.87rem}.math{display:grid;grid-template-columns:repeat(5,max-content);justify-content:center;align-items:center;justify-items:center;gap:clamp(5px,2vw,14px);font-weight:850;font-size:clamp(1.55rem,5vw,2.25rem);font-variant-numeric:tabular-nums}.math output,.math input{width:clamp(40px,11vw,65px);text-align:center}.math output{border-bottom:3px solid #c7b9ed}.math input,.split input{border:0;border-bottom:3px solid #a591d8;border-radius:9px 9px 3px 3px;background:#f1edfc;min-height:48px;padding:1px 0;font-weight:850}.math input[readonly],.split input[readonly]{background:#ebfaf0;border-color:#7ac79c}.math input[aria-invalid=true],.split input[aria-invalid=true]{border-color:#bd3a63;background:#ffedf2}.problem{margin-top:16px}.branch{height:30px;width:105px;display:block;margin:auto;color:#7658c7}.split{display:flex;justify-content:center;gap:15px}.split input{width:63px;text-align:center;font-size:1.65rem;border:2px solid #a591d8;border-radius:10px}.row{margin-top:11px}.row p{text-align:center;font-weight:750;font-size:.89rem;color:var(--muted);margin-bottom:4px}.actions{margin-top:18px}.feedback{margin-top:10px;min-height:1.5em;font-weight:700}.feedback.good{color:#216449}.feedback.bad{color:#9a2b50}.frame{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 12px}.cell{display:grid;place-items:center;aspect-ratio:1.15;padding:0;min-height:0;border-radius:10px;border:2px dashed #c5b9e6;background:#f5f1ff}.cell:enabled,.dot:enabled{outline:2px solid var(--purple);outline-offset:1px}.cell.held{border-style:solid}.cell:disabled,.dot:disabled{opacity:1}.token{border-radius:50%;width:58%;aspect-ratio:1;background:#7854dd;box-shadow:inset 0 -4px 0 #5136aa}.token.gold,.dot{background:#ffd36a;box-shadow:inset 0 -4px 0 #bf841e}.extras{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.dot{border-radius:50%;padding:0;width:42px;height:42px;min-height:42px}.dot.used{opacity:.3;box-shadow:none}.cell.removed .token{opacity:.25}.cell.removed{background:#faf7ff}.tool-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tool-row button{font-size:.94rem}.visual-copy{min-height:3em;margin-top:12px}.hint{margin-top:12px;padding:10px 12px;background:#fff2cd;border-radius:11px;font-weight:650}.stars{letter-spacing:.13em}.won .pill{background:var(--gold)}@media(max-width:740px){.board{grid-template-columns:1fr}.top{align-items:start;flex-direction:column}.wrap{padding-inline:13px}.mast .wrap{padding-block:12px}main.wrap{padding-top:22px}.visual-copy{min-height:0}}@media(prefers-reduced-motion:no-preference){.won .pill{animation:pop .35s ease-out}@keyframes pop{50%{transform:scale(1.17)}}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="brand"><span class="icon" aria-hidden="true">✦</span> Ten Quest</div><div class="score" aria-live="polite"><span aria-hidden="true">★</span> <b id="score">0</b> <span id="star-word" style="color:inherit">stars</span></div></div></header>
+<main class="wrap">
+  <div class="top">
+    <div><h1>Make a ten!</h1><p class="muted">Break apart a number. Get to 10. Finish the problem.</p></div>
+    <div class="modes" aria-label="Game mode"><button id="practice" aria-pressed="true">Practice</button><button id="worksheet" aria-pressed="false">My Worksheet</button></div>
+  </div>
+  <div id="practice-controls" class="controls"><label for="kind">Practice</label><select id="kind"><option value="mixed">Addition &amp; subtraction</option><option value="+">Addition</option><option value="−">Subtraction</option></select><button id="new" type="button">New problem</button></div>
+  <form id="worksheet-controls" class="controls" hidden><input id="first" aria-label="First worksheet number" placeholder="12" inputmode="numeric" maxlength="2" required><select id="operator" aria-label="Worksheet operation"><option value="+">+</option><option value="−">−</option></select><input id="second" aria-label="Second worksheet number" placeholder="6" inputmode="numeric" maxlength="2" required><button class="primary">Use these numbers</button></form>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div id="board" class="board">
+    <form id="work" class="card" autocomplete="off">
+      <div class="card-head"><h2>Your work</h2><span id="progress" class="pill">Break apart</span></div>
+      <div id="problem" class="math problem"></div>
+      <svg class="branch" viewBox="0 0 105 30" aria-hidden="true"><path d="M52 1L16 25m0 0 3-10m-3 10 11 1M53 1l36 24m0 0-3-10m3 10-11 1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="split" class="split"></div>
+      <div class="row"><p>Get to 10</p><div id="to-ten" class="math"></div></div>
+      <div class="row"><p>Use what’s left</p><div id="finish" class="math"></div></div>
+      <div class="actions"><button class="primary" id="check">Check my work</button><button id="hint-button" type="button" aria-controls="hint" aria-expanded="false">Get a hint</button></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <p id="hint" class="hint" role="status" hidden></p>
+    </form>
+    <section class="card" aria-labelledby="frame-title">
+      <div class="card-head"><h2 id="frame-title">Ten-frame</h2><span id="frame-tag" class="pill">Make 10</span></div>
+      <p id="visual-copy" class="visual-copy"></p>
+      <div id="frame" class="frame" aria-label="Ten-frame counters"></div>
+      <p id="extra-label" class="muted"></p>
+      <div id="extras" class="extras"></div>
+      <p id="count" role="status"></p>
+      <div class="tool-row"><button id="undo" type="button">Undo a tap</button><button id="reset" type="button">Reset counters</button></div>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const integer = value => /^\d{1,2}$/.test(value.trim()) ? Number(value) : null;
+const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+let mode = 'practice';
+let stars = 0;
+let problem;
+let taps = 0;
+let solved = false;
+let last = { a: 9, b: 4, op: '+' };
+let entries = [];
+
+function model(a, b, op) {
+  if (!Number.isInteger(a) || !Number.isInteger(b) || b < 0 || !['+', '−'].includes(op)) return null;
+  const add = op === '+';
+  const target = add ? 10 - a : a - 10;
+  const answer = add ? a + b : a - b;
+  if (target < 0 || b < target || a < 0 || a > 20 || b > 20 || answer < 0 || answer > 20) return null;
+  return { a, b, op, add, target, left: b - target, answer };
+}
+
+function input(label, expected) {
+  const field = document.createElement('input');
+  field.type = 'text';
+  field.inputMode = 'numeric';
+  field.maxLength = 2;
+  field.setAttribute('aria-label', label);
+  field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+  entries.push({ field, expected, label });
+  return field;
+}
+
+function staticNumber(n) {
+  const output = document.createElement('output');
+  output.textContent = n;
+  return output;
+}
+
+function draw() {
+  const { a, b, op, target, left, answer, add } = problem;
+  entries = [];
+  const part1 = input('First piece', target);
+  const part2 = input('Second piece', left);
+  byId('split').replaceChildren(part1, part2);
+  byId('to-ten').replaceChildren(input('Get to 10: starting number', a), op,
+    input('Get to 10: first piece', target), '=', input('Get to 10: result', 10));
+  byId('finish').replaceChildren(input('Use what’s left: starting number', 10), op,
+    input('Use what’s left: second piece', left), '=', input('Use what’s left: result', answer));
+  const finalAnswer = input('Answer to the original problem', answer);
+  byId('problem').replaceChildren(staticNumber(a), op, staticNumber(b), '=', finalAnswer);
+  byId('progress').textContent = 'Break apart';
+  byId('work').classList.remove('won');
+  byId('check').disabled = false;
+  byId('feedback').textContent = '';
+  byId('feedback').className = 'feedback';
+  byId('hint').hidden = true;
+  byId('hint-button').setAttribute('aria-expanded', 'false');
+  byId('frame-tag').textContent = add ? 'Make 10' : 'Get to 10';
+  renderCounters();
+}
+
+function start(next) {
+  problem = next;
+  solved = false;
+  taps = 0;
+  byId('error').hidden = true;
+  byId('board').hidden = false;
+  draw();
+}
+
+function nextPractice() {
+  const chosen = byId('kind').value;
+  let next;
+  do {
+    const op = chosen === 'mixed' ? (last.op === '+' ? '−' : '+') : chosen;
+    if (op === '+') {
+      const a = random(3, 9);
+      next = model(a, random(11 - a, 9), op);
+    } else {
+      const a = random(11, 18);
+      next = model(a, random(a - 9, 9), op);
+    }
+  } while (next.a === last.a && next.b === last.b && next.op === last.op);
+  last = next;
+  start(next);
+}
+
+function counter(label, className, disabled, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.setAttribute('aria-label', label);
+  button.disabled = disabled;
+  button.addEventListener('click', action);
+  return button;
+}
+
+function stepCounter() {
+  taps += 1;
+  renderCounters();
+  const next = byId('board').querySelector('.frame button:enabled, .extras button:enabled');
+  (next || byId('undo')).focus({ preventScroll: true });
+}
+
+function renderCounters() {
+  const { a, b, add, target, left } = problem;
+  const remaining = add ? b - taps : Math.max(0, target - taps);
+  const frame = [];
+  for (let index = 0; index < 10; index += 1) {
+    const filled = add ? index < a + taps : true;
+    const removed = !add && index >= 10 - Math.max(0, taps - target);
+    const enabled = add ? index === a + taps && taps < target : taps >= target && taps < b && index === 9 - (taps - target);
+    const label = removed ? 'Removed counter' : filled ? (enabled ? 'Take away one from the ten-frame' : 'Filled space') : 'Fill one empty space';
+    const cell = counter(label + ' ' + (index + 1), 'cell' + (filled ? ' held' : '') + (removed ? ' removed' : ''), !enabled, stepCounter);
+    if (filled) {
+      const token = document.createElement('span');
+      token.className = 'token' + (add && index >= a ? ' gold' : '');
+      cell.append(token);
+    }
+    frame.push(cell);
+  }
+  byId('frame').replaceChildren(...frame);
+
+  const extras = [];
+  const extraCount = add ? b : a - 10;
+  for (let index = 0; index < extraCount; index += 1) {
+    const used = index < taps;
+    const enabled = index === taps && taps < target;
+    extras.push(counter((used ? 'Used counter ' : add ? 'Move spare counter ' : 'Take away extra counter ') + (index + 1),
+      'dot' + (used ? ' used' : ''), !enabled, stepCounter));
+  }
+  byId('extras').replaceChildren(...extras);
+  byId('extra-label').textContent = add ? 'Counters from the second number' : 'Counters outside the ten-frame';
+  byId('visual-copy').textContent = add
+    ? (taps < target ? 'Tap the next empty space or gold counter to fill the ten-frame.' : 'You made 10! Count the gold counters still outside the frame.')
+    : taps < target ? 'Tap the gold counters to take away the extras and get to 10.'
+    : taps === b ? 'You finished taking away. Count what is still in the ten-frame.'
+    : 'You got to 10! Keep taking away counters from the ten-frame.';
+  byId('count').textContent = add
+    ? (a + taps) + ' in the frame · ' + remaining + ' outside'
+    : (a - taps) + ' still here · ' + taps + ' taken away';
+  byId('undo').disabled = taps === 0;
+  byId('reset').disabled = taps === 0;
+}
+
+function giveHint() {
+  const { a, b, target, left, add } = problem;
+  const index = entries.findIndex(({ field, expected }) => integer(field.value) !== expected);
+  const hints = [
+    add ? 'Count the empty spaces when you start with ' + a + '. How many fill the frame?' : 'Count the counters outside the full ten-frame. How many can you take away to get to 10?',
+    'You used ' + target + ' out of ' + b + ' to reach 10. How many of the ' + b + ' are still left to use?',
+    'Start with the first number in the top problem.',
+    'Use the number in the first split box.',
+    'You were trying to get to 10. What goes after the equals sign?',
+    'You just got to 10. Start this line with that number.',
+    'Use the number in the second split box.',
+    'Start at 10 and ' + (add ? 'add ' : 'take away ') + left + '. The counters can help.',
+    'Copy the result from your last line into the answer at the top.'
+  ];
+  byId('hint').textContent = hints[index] || 'All your boxes match. Try checking your work!';
+  byId('hint').hidden = false;
+  byId('hint-button').setAttribute('aria-expanded', 'true');
+}
+
+byId('work').addEventListener('submit', event => {
+  event.preventDefault();
+  if (solved) return;
+  const trouble = entries.find(({ field, expected }) => integer(field.value) !== expected);
+  const feedback = byId('feedback');
+  entries.forEach(({field}) => field.removeAttribute('aria-invalid'));
+  if (trouble) {
+    trouble.field.setAttribute('aria-invalid', 'true');
+    trouble.field.focus();
+    feedback.className = 'feedback bad';
+    feedback.textContent = trouble.field.value.trim() ? 'Try the highlighted box again. You can ask for a hint.' : 'Fill in the highlighted box next.';
+    if (!byId('hint').hidden) giveHint();
+    return;
+  }
+  solved = true;
+  entries.forEach(({ field }) => { field.readOnly = true; });
+  byId('check').disabled = true;
+  byId('hint').hidden = true;
+  byId('hint-button').setAttribute('aria-expanded', 'false');
+  byId('work').classList.add('won');
+  byId('progress').textContent = 'Solved!';
+  feedback.className = 'feedback good';
+  feedback.textContent = mode === 'practice' ? 'You did it! You earned a star.' : 'You did it! Your worksheet problem is ready.';
+  if (mode === 'practice') {
+    stars += 1;
+    byId('score').textContent = stars;
+    byId('star-word').textContent = stars === 1 ? 'star' : 'stars';
+  }
+});
+
+function changeMode(nextMode) {
+  if (mode === nextMode) return;
+  mode = nextMode;
+  for (const key of ['practice', 'worksheet']) {
+    byId(key).setAttribute('aria-pressed', String(mode === key));
+    byId(key + '-controls').hidden = mode !== key;
+  }
+  byId('error').hidden = true;
+  if (mode === 'practice') start(model(last.a, last.b, last.op));
+  else {
+    byId('board').hidden = true;
+    byId('first').focus();
+  }
+}
+
+byId('worksheet-controls').addEventListener('submit', event => {
+  event.preventDefault();
+  const a = integer(byId('first').value);
+  const b = integer(byId('second').value);
+  const op = byId('operator').value;
+  const next = model(a, b, op);
+  if (!next) {
+    const message = a === null || b === null ? 'Enter two whole numbers.' :
+      op === '+' ? 'Try starting at 10 or less and adding enough to reach 10, with a total of 20 or less.' :
+      'Try starting from 10 to 20 and taking away enough to reach 10 or below.';
+    byId('error').textContent = message;
+    byId('error').hidden = false;
+    byId('board').hidden = true;
+    return;
+  }
+  start(next);
+  entries[0].field.focus();
+});
+
+byId('practice').addEventListener('click', () => changeMode('practice'));
+byId('worksheet').addEventListener('click', () => changeMode('worksheet'));
+byId('new').addEventListener('click', nextPractice);
+byId('kind').addEventListener('change', nextPractice);
+byId('hint-button').addEventListener('click', giveHint);
+byId('undo').addEventListener('click', () => { taps -= 1; renderCounters(); });
+byId('reset').addEventListener('click', () => { taps = 0; renderCounters(); });
+start(model(last.a, last.b, last.op));
+</script>
+</body>
+</html>
